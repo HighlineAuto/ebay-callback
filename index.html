@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signing in to Parts Desk...</title>
+</head>
+<body>
+<p>Signing you back in to Parts Desk — this should only take a second. If nothing happens, make sure Parts Desk is running on this computer, then close this tab.</p>
+<script>
+  // eBay requires an HTTPS "Auth Accepted"/"Auth Declined" URL and won't
+  // accept plain localhost -- but it doesn't care what that HTTPS page
+  // actually does. This page just forwards the browser (with eBay's
+  // code/error query string intact) to the local server Parts Desk is
+  // already running on your machine at localhost:8080.
+  window.location.replace('http://localhost:8080/ebay-callback' + window.location.search);
+</script>
+</body>
+</html>
